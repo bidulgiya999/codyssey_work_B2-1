@@ -24,6 +24,7 @@ python -m budget_app add  # 새 거래 추가를 시작하고 입력 질문 표�
 
 ## VS Code 명령어와 JSONL·CSV 학습 자료
 
+- [폴더별 각 파일 내용의 의미에 대한 해석](./%ED%8F%B4%EB%8D%94%EB%B3%84%20%EA%B0%81%20%ED%8C%8C%EC%9D%BC%20%EB%82%B4%EC%9A%A9%EC%9D%98%20%EC%9D%98%EB%AF%B8%EC%97%90%20%EB%8C%80%ED%95%9C%20%ED%95%B4%EC%84%9D/README.md): budget_app 실행 코드, data 저장 파일·백업, examples의 CSV, tests의 Python 파일
 - [가계부 프로젝트 용어집](./용어집/README.md): CSV·JSON·JSONL의 구조와 장단점, 이터레이터·제너레이터 코드 예제
 
 - [명령어 모음집](./명령어_모음집.md): VS Code 폴더 열기부터 PowerShell 실행 준비, 각 명령의 기능·사용 상황·옵션과 실제 입력 방법
