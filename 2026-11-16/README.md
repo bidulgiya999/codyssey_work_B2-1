@@ -18,7 +18,205 @@ python -m budget_app add  # 새 거래 추가를 시작하고 입력 질문 표�
 
 이제 이 컴퓨터의 calculator 프로젝트에서는 `python` 명령을 사용합니다. 추가 명령 뒤에는 프로그램 질문에 답하며, 저장 완료 메시지가 나오면 data 폴더에 자동 저장됩니다. [현재 명령어 모음집](./명령어_모음집.md)과 [# 주석 전체 코드](./한줄설명/README.md)를 참고하세요.
 
-아래 예시의 명령은 현재 사용하는 python 형식으로 통일했습니다. 출력은 기존 실습 결과이며, 당시 입력·출력 원문은 별도 vscode-terminal-log.txt에 보존되어 있습니다.
+새로 실습할 때는 [2026년 12월 처음부터 다시 실습하기](#2026년-12월-처음부터-다시-실습하기)를 참고하세요.
+
+아래쪽의 기존 11월 실습 예시도 현재 사용하는 python 형식으로 표시합니다. 출력은 기존 실습 결과이며, 당시 입력·출력 원문은 별도 vscode-terminal-log.txt에 보존되어 있습니다.
+
+## 2026년 12월 처음부터 다시 실습하기
+
+아래 1~15단계를 VS Code의 **같은 PowerShell 터미널**에서 진행합니다. 1단계에서 새 실습 폴더를 만들고 이후 가계부 명령은 모두 그 폴더를 사용합니다. 새로 처음부터 실습할 때만 1단계를 다시 실행하세요. 이 문서 아래쪽에는 기존 11월 실습의 실행 기록이 이어집니다.
+
+코드 상자의 명령을 한 줄씩 입력합니다. 화면에 표시되는 `PS C:\...>`와 `>>`는 입력하지 않으며 명령 끝에 `\`를 붙이지 않습니다. `add` 같은 대화형 명령을 실행한 뒤에는 질문마다 답을 하나씩 입력합니다.
+
+### 12월 실습 1. VS Code에서 실행 준비
+
+VS Code에서 `calculator` 폴더를 열고 **터미널 → 새 터미널 → PowerShell**을 선택합니다.
+
+```powershell
+cd "C:\Users\1234v\Desktop\calculator"  # 프로젝트 폴더로 이동
+$env:Path = 'C:\Users\1234v\AppData\Roaming\uv\python\cpython-3.15-windows-x86_64-none;' + $env:Path  # 설치된 Python을 먼저 찾도록 설정
+$practiceData = Join-Path $env:TEMP ("calculator-practice-" + [guid]::NewGuid())  # 이번 실습 전용 경로
+python --version
+python -m budget_app --help
+```
+
+이 컴퓨터에서는 `Python 3.15.0`이 표시됩니다. 실습 폴더는 처음으로 데이터를 사용하는 명령에서 만들어지며, 실제 가계부의 `data` 폴더와 별도로 사용합니다.
+
+### 12월 실습 2. 월급 추가
+
+```powershell
+python -m budget_app --data-dir $practiceData add
+```
+
+| 질문 | 입력할 값 |
+| --- | --- |
+| 날짜 | `2026-12-08` |
+| 타입 | `income` |
+| 카테고리 | `salary` |
+| 금액 | `3000000` |
+| 메모 | `12월 월급` |
+| 태그 | `기타` |
+
+`[저장 완료]`가 나오면 월급이 저장된 것입니다. 월별 요약은 **입력한 거래 날짜**를 기준으로 계산하므로 연도도 `2026`으로 입력하세요.
+
+### 12월 실습 3. 거래 목록 조회
+
+```powershell
+python -m budget_app --data-dir $practiceData list --limit 5
+```
+
+월급 3,000,000원 한 건과 거래 날짜 `2026-12-08`이 표시되는지 확인합니다.
+
+### 12월 실습 4. 조건 검색
+
+```powershell
+python -m budget_app --data-dir $practiceData search --from 2026-12-01 --to 2026-12-31 --category salary --type income
+python -m budget_app --data-dir $practiceData search --q 월급 --tag 기타
+```
+
+첫 줄은 12월의 월급 수입을 찾고, 둘째 줄은 메모에 `월급`이 들어가고 태그가 `기타`인 거래를 찾습니다. 두 명령에서 월급 한 건씩 표시됩니다.
+
+### 12월 실습 5. 지출 두 건 추가
+
+```powershell
+python -m budget_app --data-dir $practiceData add
+```
+
+먼저 표의 **첫 번째 입력** 열에 있는 값을 넣습니다. `[저장 완료]`가 나오면 같은 `add` 명령을 다시 실행하고 **두 번째 입력** 열의 값을 넣습니다.
+
+| 질문 | 첫 번째 입력 | 두 번째 입력 |
+| --- | --- | --- |
+| 날짜 | `2026-12-07` | `2026-12-08` |
+| 타입 | `expense` | `expense` |
+| 카테고리 | `food` | `food` |
+| 금액 | `13000` | `15000` |
+| 메모 | `점심` | `점심` |
+| 태그 | `기타` | `점심식사` |
+
+두 번째 거래는 7단계에서 수정하고 13단계에서 삭제합니다. 목록에서 거래마다 부여된 ID와 입력값을 확인할 수 있습니다.
+
+```powershell
+python -m budget_app --data-dir $practiceData list --limit 5
+```
+
+### 12월 실습 6. 예산 설정과 월별 요약
+
+```powershell
+python -m budget_app --data-dir $practiceData budget set --month 2026-12 --amount 10000
+python -m budget_app --data-dir $practiceData summary --month 2026-12 --top 3
+```
+
+수정 전 기준으로 총수입 **3,000,000원**, 총지출 **28,000원**, 잔액 **2,972,000원**이 표시됩니다. 예산 10,000원의 사용률은 **280.0%**, 초과액은 **18,000원**입니다.
+
+### 12월 실습 7. 12월 8일 점심 거래 수정
+
+첫 줄은 이번 실습에서 입력한 날짜와 태그에 맞는 지출 ID를 가져옵니다. 두 번째 줄에서 `TX-`로 시작하는 ID가 한 개 출력되는지 확인하고 다음 명령을 입력합니다.
+
+```powershell
+$expenseId = Get-Content -LiteralPath (Join-Path $practiceData 'transactions.jsonl') -Encoding UTF8 | ForEach-Object { ConvertFrom-Json $_ } | Where-Object { $_.date -eq '2026-12-08' -and $_.type -eq 'expense' -and $_.tags -contains '점심식사' } | Select-Object -ExpandProperty id
+$expenseId
+python -m budget_app --data-dir $practiceData update --id $expenseId --amount 12000 --memo "저녁"
+python -m budget_app --data-dir $practiceData summary --month 2026-12 --top 3
+```
+
+수정 후 총지출은 **25,000원**, 잔액은 **2,975,000원**, 예산 사용률은 **250.0%**, 초과액은 **15,000원**입니다. ID는 실습을 새로 할 때마다 달라지므로 같은 터미널의 `$expenseId`를 이후 단계에서도 사용합니다.
+
+### 12월 실습 8. 잘못된 금액과 종료 코드 확인
+
+```powershell
+python -m budget_app --data-dir $practiceData update --id $expenseId --amount 0
+$LASTEXITCODE
+python -m budget_app --data-dir $practiceData search --from 2026-12-08 --to 2026-12-08 --type expense
+```
+
+금액 오류와 종료 코드 `1`이 나오고, 마지막 조회에서 저녁 **12,000원**이 표시됩니다. 종료 코드는 확인할 Python 명령 바로 다음 줄에서 읽습니다.
+
+### 12월 실습 9. 카테고리 추가·조회·삭제
+
+```powershell
+python -m budget_app --data-dir $practiceData category add
+```
+
+`카테고리명:`에 `hobby`를 입력하고 아래 두 줄을 실행합니다.
+
+```powershell
+python -m budget_app --data-dir $practiceData category list
+python -m budget_app --data-dir $practiceData category remove
+```
+
+`삭제할 카테고리명:`에 `hobby`를 입력하고 다시 조회합니다.
+
+```powershell
+python -m budget_app --data-dir $practiceData category list
+```
+
+### 12월 실습 10. 사용 중인 카테고리 삭제 보호
+
+```powershell
+python -m budget_app --data-dir $practiceData category remove
+```
+
+`삭제할 카테고리명:`에 `food`를 입력합니다. 저장된 지출이 이 카테고리를 사용하므로 삭제할 수 없다는 오류가 나옵니다.
+
+### 12월 실습 11. CSV 내보내기
+
+```powershell
+$exportFile = Join-Path $practiceData 'evaluation.csv'
+python -m budget_app --data-dir $practiceData export --out $exportFile --month 2026-12
+Get-Content -LiteralPath $exportFile -Encoding UTF8
+```
+
+CSV에 헤더와 12월 거래 세 건이 표시됩니다. 이 시점에는 월급, 점심, 수정된 저녁 거래가 들어 있습니다.
+
+### 12월 실습 12. 예제 CSV 가져오기
+
+같은 CSV를 여러 번 가져오면 거래가 중복되므로 첫 줄은 이번 실습에서 한 번만 실행합니다.
+
+```powershell
+python -m budget_app --data-dir $practiceData import --from .\examples\import.csv
+python -m budget_app --data-dir $practiceData search --from 2024-01-01 --to 2024-01-31
+```
+
+`imported=3`과 `[조회] 3건`이 나옵니다. 예제 파일의 거래일은 2024년 1월입니다.
+
+### 12월 실습 13. 저녁 거래 삭제와 재삭제 오류 확인
+
+7단계에서 저장한 ID가 12월 8일 저녁 거래의 ID와 맞는지 확인합니다.
+
+```powershell
+python -m budget_app --data-dir $practiceData search --from 2026-12-08 --to 2026-12-08 --type expense
+$expenseId
+```
+
+ID가 일치하면 다음을 실행합니다. 마지막 조회에는 12월 7일 점심 **13,000원 한 건**이 남습니다.
+
+```powershell
+python -m budget_app --data-dir $practiceData delete --id $expenseId
+python -m budget_app --data-dir $practiceData search --from 2026-12-01 --to 2026-12-31 --type expense
+python -m budget_app --data-dir $practiceData delete --id $expenseId
+$LASTEXITCODE
+```
+
+같은 ID를 다시 삭제하므로 마지막 삭제에서 `없는 데이터` 오류와 종료 코드 `1`이 나옵니다.
+
+### 12월 실습 14. 백업 생성과 ZIP 구성 확인
+
+```powershell
+python -m budget_app --data-dir $practiceData backup
+$backupZip = Get-ChildItem -LiteralPath (Join-Path $practiceData 'backups') -Filter '*.zip' | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+python -m zipfile -l "$($backupZip.FullName)"
+```
+
+ZIP 안에 거래, 카테고리, 예산을 담은 `transactions.jsonl`, `categories.jsonl`, `budgets.jsonl`이 있는지 확인합니다.
+
+### 12월 실습 15. 전체 자동 테스트
+
+```powershell
+python -m unittest discover -s tests -v
+$LASTEXITCODE
+```
+
+테스트가 자체 임시 폴더를 사용하므로 이 명령에는 `--data-dir` 옵션을 붙이지 않습니다. `Ran 30 tests`, `OK`, 종료 코드 `0`이 나오면 실습이 끝납니다.
 
 ## VS Code 명령어와 JSONL·CSV 학습 자료
 
