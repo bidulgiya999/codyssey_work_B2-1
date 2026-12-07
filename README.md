@@ -17,6 +17,27 @@ Python 3.10 이상과 **표준 라이브러리만** 사용하는 콘솔 가계�
 
 평가에서는 기능을 실행하는 것과 함께 **모듈·클래스의 책임, 스트리밍의 이유, 안전한 파일 교체, 포맷 선택, 10만 건에서의 병목과 개선 방향**을 설명합니다.
 
+## VS Code 명령어와 Python 파일 설명
+
+- [명령어 모음집: VS Code 실행 준비·명령별 기능](./2026-11-16/명령어_모음집.md)
+- [처음 따라 하기: 추가 → 조회 → 수정 → 삭제](./2026-11-16/명령어_모음집.md#crud-quickstart)
+- [왜 & $ledgerPython을 사용하나요?](./2026-11-16/명령어_모음집.md#2-왜-python-대신-앞에-기호와-변수를-붙이나요)
+- [Python 파일 설명 전체 목록](./2026-11-16/Python파일설명/README.md)
+
+각 파일의 설명 폴더에는 **존재 이유·실제 기능·다른 파일과의 연결·구분할 점**을 README로 정리했습니다.
+
+| Python 파일 | 기능 설명 |
+| --- | --- |
+| [budget_app/__init__.py](./2026-11-16/Python파일설명/budget_app/__init__/README.md) | 패키지의 기본 정보를 두는 파일 |
+| [budget_app/__main__.py](./2026-11-16/Python파일설명/budget_app/__main__/README.md) | 모듈 실행을 가계부 시작 함수에 연결하는 파일 |
+| [budget_app/models.py](./2026-11-16/Python파일설명/budget_app/models/README.md) | 거래 데이터의 형태와 공통 검증 규칙을 정의하는 파일 |
+| [budget_app/storage.py](./2026-11-16/Python파일설명/budget_app/storage/README.md) | JSONL 파일 읽기·쓰기와 저장 보호를 담당하는 파일 |
+| [budget_app/service.py](./2026-11-16/Python파일설명/budget_app/service/README.md) | 가계부 업무 규칙과 기능을 구현하는 파일 |
+| [budget_app/cli.py](./2026-11-16/Python파일설명/budget_app/cli/README.md) | 사용자 명령·질문·출력을 연결하는 파일 |
+| [budget_app/decorators.py](./2026-11-16/Python파일설명/budget_app/decorators/README.md) | 명령 공통 오류 처리와 실행 시간 기록을 담당하는 파일 |
+| [tests/__init__.py](./2026-11-16/Python파일설명/tests/__init__/README.md) | 테스트 폴더를 일반 Python 패키지로 구성하는 파일 |
+| [tests/test_budget_app.py](./2026-11-16/Python파일설명/tests/test_budget_app/README.md) | 가계부의 정상 동작과 실패 시 데이터 보존을 검증하는 파일 |
+
 ## 평가 자료와 주석 코드
 
 - [2026-11-16 실습 기록과 실제 실행 출력](./2026-11-16/README.md)
