@@ -9,11 +9,11 @@ VS Code의 PowerShell 터미널에서 거래 추가부터 전체 자동 테스�
 calculator 프로젝트의 기존 터미널을 휴지통 버튼으로 종료하고 **터미널 → 새 터미널 → PowerShell**을 열어 아래 명령을 한 줄씩 입력합니다.
 
 ```powershell
-cd "C:\Users\1234v\Desktop\calculator"
-$env:Path = 'C:\Users\1234v\AppData\Roaming\uv\python\cpython-3.15-windows-x86_64-none;' + $env:Path
-python --version
-python -m budget_app --help
-python -m budget_app add
+cd "C:\Users\1234v\Desktop\calculator"  # calculator 프로젝트 폴더로 이동
+$env:Path = 'C:\Users\1234v\AppData\Roaming\uv\python\cpython-3.15-windows-x86_64-none;' + $env:Path  # 현재 터미널이 설치된 Python을 먼저 찾도록 설정
+python --version  # 실행되는 Python의 버전 확인
+python -m budget_app --help  # 가계부 명령과 옵션 확인
+python -m budget_app add  # 새 거래 추가를 시작하고 입력 질문 표시
 ```
 
 이제 이 컴퓨터의 calculator 프로젝트에서는 `python` 명령을 사용합니다. 추가 명령 뒤에는 프로그램 질문에 답하며, 저장 완료 메시지가 나오면 data 폴더에 자동 저장됩니다. [현재 명령어 모음집](./명령어_모음집.md)과 [# 주석 전체 코드](./한줄설명/README.md)를 참고하세요.
