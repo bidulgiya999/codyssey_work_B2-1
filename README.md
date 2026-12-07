@@ -52,6 +52,7 @@ Python 3.10 이상과 **표준 라이브러리만** 사용하는 콘솔 가계�
 
 ```powershell
 cd "C:\Users\1234v\Desktop\calculator"
+$env:Path = 'C:\Users\1234v\AppData\Roaming\uv\python\cpython-3.15-windows-x86_64-none;' + $env:Path
 python --version
 python -m budget_app --help
 python -m budget_app list
