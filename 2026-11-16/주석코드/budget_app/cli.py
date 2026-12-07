@@ -141,6 +141,7 @@ def add_filters(command: argparse.ArgumentParser, month: bool = False) -> None:
 def filters_from(args: argparse.Namespace) -> Filters:
     # 각 옵션 값을 꺼내 데이터 객체로 넘겨 검색 조건 계약을 통일합니다.
     return Filters(**{key: getattr(args, key, None)
+                      # 검색에 사용할 필드 이름들을 순회하며 사전과 Filters 생성 호출을 마무리합니다.
                       for key in ("start", "end", "month", "category", "type", "q", "tag")})
 
 
@@ -161,6 +162,7 @@ def pad(value: str, width: int) -> str:
 
 # 거래 Iterable을 한 건씩 출력하고 실제 출력 건수 또는 데이터 없음을 표시합니다.
 def print_transactions(transactions: Iterable[Transaction]) -> None:
+    # 표에 실제로 출력한 거래 건수를 세기 위해 0으로 시작합니다.
     count = 0
     # 거래가 없어도 표의 각 열 의미를 먼저 보여줍니다.
     print("ID | 날짜 | 타입 | 카테고리 | 금액 | 메모 | 태그")
@@ -168,6 +170,7 @@ def print_transactions(transactions: Iterable[Transaction]) -> None:
     for t in transactions:
         # 금액은 천 단위 구분자를 넣고 타입/카테고리 열을 정렬해 표시합니다.
         print(f"{t.id} | {t.date} | {t.type:7} | {pad(display(t.category), 12)} | "
+              # 금액을 오른쪽 정렬하고 메모·태그의 제어 문자를 변환해 같은 출력 문자열에 이어 붙입니다.
               f"{t.amount:>10,} | {display(t.memo)} | {display(','.join(t.tags))}")
         # 실제 출력한 건수만 셉니다.
         count += 1
@@ -219,50 +222,67 @@ def execute(args: argparse.Namespace) -> None:
         elif command == "update":
             # None은 미지정이므로 제외합니다. 빈 문자열은 유지해 메모/태그를 지울 수 있게 합니다.
             changes = {key: getattr(args, key) for key in ("date", "type", "category", "amount", "memo", "tags")
+                       # 사용자가 지정하지 않아 None인 수정 옵션은 사전에서 제외합니다.
                        if getattr(args, key) is not None}
             # 대상 id 조회와 새 값 검증·저장을 서비스에 위임합니다.
             service.update(args.id, changes)
+            # 수정 저장이 성공한 뒤 대상 거래 ID를 화면에 표시합니다.
             print(f"[수정 완료] id={args.id}")
         # D(Delete): 서비스가 존재 여부 확인 후 대상만 제외해 파일을 재작성합니다.
         elif command == "delete":
             # 없는 id이면 이 호출에서 오류가 발생하고 아래 성공 메시지는 실행되지 않습니다.
             service.delete(args.id)
+            # 삭제 저장이 성공한 뒤 삭제한 거래 ID를 표시합니다.
             print(f"[삭제 완료] id={args.id}")
         # 카테고리 관리 분기입니다. 거래 CRUD와 별도의 메타데이터를 수정합니다.
         elif command == "category":
+            # category 뒤의 동작이 list이면 목록 조회 분기로 들어갑니다.
             if args.action == "list":
                 # 검증된 카테고리 목록을 한 줄씩 화면에 표시합니다.
                 for name in service.categories():
+                    # 제어 문자를 표시용 문자열로 바꾼 이름 앞에 목록 기호를 붙여 출력합니다.
                     print("- " + display(name))
+            # category add 요청이면 이름 입력과 신규 등록을 진행합니다.
             elif args.action == "add":
                 # 이름 입력과 화면 출력은 CLI, 중복 검증과 저장은 서비스가 담당합니다.
                 name = service.category_add(input("카테고리명: "))
+                # 카테고리 등록이 완료된 이름을 출력합니다.
                 print(f"[저장 완료] category={name}")
+            # list·add 이외에 허용된 category remove 동작의 삭제 분기입니다.
             else:
                 # 삭제할 카테고리 이름만 받고 실제 사용 여부 검사는 서비스에 맡깁니다.
                 name = input("삭제할 카테고리명: ").strip()
                 # 사용 중인 이름은 AppError가 발생하므로 삭제 완료를 출력하지 않습니다.
                 service.category_remove(name)
+                # 카테고리 삭제가 완료된 이름을 출력합니다.
                 print(f"[삭제 완료] category={name}")
         # 예산 set은 저장, show는 조회로 분리합니다.
         elif command == "budget":
+            # budget set 요청이면 월 예산을 저장하는 분기를 선택합니다.
             if args.action == "set":
                 # 월과 금액을 검증하고 예산 파일을 영구 저장합니다.
                 service.set_budget(args.month, args.amount)
+                # 저장한 월과 예산을 천 단위 구분자가 있는 원 단위 금액으로 표시합니다.
                 print(f"[저장 완료] {args.month} 예산 {int(args.amount):,}원")
+            # budget set 이외에 허용된 budget show 동작의 조회 분기입니다.
             else:
                 # 다른 계층의 모델·검증·저장 처리를 가져와 같은 로직을 재사용합니다.
                 from .models import valid_month
                 # 조회에도 잘못된 월 표기를 허용하지 않습니다.
                 if args.month is not None:
+                    # 조회 대상 월도 YYYY-MM과 실제 달력 범위에 맞는지 검사합니다.
                     valid_month(args.month)
+                # 저장된 월별 예산을 월→금액 사전으로 읽어 옵니다.
                 budgets = service.budgets()
                 # 월 미지정이면 전체, 지정이면 해당 월만 선택합니다.
                 selected = {m: a for m, a in sorted(budgets.items()) if args.month is None or m == args.month}
+                # 선택된 월별 예산을 월 순서대로 하나씩 꺼냅니다.
                 for month, amount in selected.items():
+                    # 월과 예산 금액을 한 줄에 출력합니다.
                     print(f"{month}: {amount:,}원")
                 # 설정되지 않은 예산을 0원 예산과 혼동하지 않도록 별도 문구를 표시합니다.
                 if not selected:
+                    # 조회할 월 예산이 없음을 사용자에게 알립니다.
                     print("설정된 예산 없음")
         # 집계는 Read에 해당합니다. 거래를 추가하거나 수정하지 않습니다.
         elif command == "summary":
@@ -274,32 +294,41 @@ def execute(args: argparse.Namespace) -> None:
             income, expense = result["income"], result["expense"]
             # 거래가 없는 월도 명확히 안내한 뒤 0원 합계를 출력합니다.
             if not result["count"]:
+                # 선택 월의 거래 건수가 0이면 데이터 없음을 표시합니다.
                 print("데이터 없음")
+            # 총수입·총지출과 두 값의 차이인 잔액을 줄바꿈하여 출력합니다.
             print(f"총 수입: {income:,}원\n총 지출: {expense:,}원\n잔액: {income - expense:,}원")
             # 예산 None은 미설정입니다. 설정된 예산은 양수이므로 나눗셈이 가능합니다.
             budget = result["budget"]
             # 예산이 있을 때만 사용률을 출력합니다.
             if budget is not None:
+                # 월 예산과 지출÷예산×100으로 계산한 사용률을 소수 첫째 자리까지 표시합니다.
                 print(f"예산: {budget:,}원 (사용률 {expense * 100 / budget:.1f}%)")
                 # 예산과 같은 금액은 초과가 아닙니다. 큰 경우에만 경고합니다.
                 if expense > budget:
+                    # 지출에서 예산을 뺀 초과 금액을 경고로 표시합니다.
                     print(f"[경고] 예산 초과: {expense - budget:,}원")
+            # 이어서 표시할 카테고리별 지출 순위의 제목을 출력합니다.
             print(f"지출 TOP {top}")
             # 정렬된 집계 결과 중 top개만 1부터 번호를 붙여 출력합니다.
             for rank, (category, amount) in enumerate(result["categories"][:top], 1):
+                # 순위 번호·카테고리명·지출 합계를 출력합니다.
                 print(f"{rank}) {display(category)} {amount:,}원")
         # 일괄 Create: CSV 검증과 전체 반영/취소는 서비스가 담당합니다.
         elif command == "import":
             # 성공한 뒤에만 처리 건수를 받습니다. 오류가 나면 완료 문구를 출력하지 않습니다.
             count = service.import_csv(Path(args.source))
+            # CSV에서 이번에 등록한 거래 수를 표시합니다. 이 구현은 중복을 건너뛰지 않습니다.
             print(f"[완료] imported={count}, skipped=0")
         # 거래는 Read, 교환 파일은 쓰기 작업입니다. 저장 거래 자체는 바꾸지 않습니다.
         elif command == "export":
             # 조건 검증과 출력 보호를 거친 CSV 내보내기를 요청합니다.
             count = service.export_csv(Path(args.out), filters_from(args))
+            # 생성한 CSV 경로와 내보낸 거래 수를 표시합니다.
             print(f"[완료] {args.out} ({count} records)")
         # 백업 경로를 반환받아 사용자에게 보여줍니다.
         elif command == "backup":
+            # ZIP 백업을 생성하고 반환된 백업 경로를 출력합니다.
             print(f"[백업 완료] {service.backup()}")
 
 
@@ -309,6 +338,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser().parse_args(argv)
     # 사용자가 요청했을 때만 INFO 로그를 표시합니다.
     if args.verbose:
+        # INFO 수준 로그를 보이게 하고 로그 앞에 [로그] 표시를 붙입니다.
         logging.basicConfig(level=logging.INFO, format="[로그] %(message)s")
     # 데코레이터가 반환한 종료 코드(int)를 __main__으로 전달합니다.
     return execute(args)
