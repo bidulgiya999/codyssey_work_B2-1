@@ -16,7 +16,7 @@ unittest.TestCase를 상속한 BudgetTests에 test_로 시작하는 테스트 �
 
 ## 다른 파일과 어떻게 연결되나요?
 
-프로젝트 루트에서 & $ledgerPython -m unittest discover -s tests -v 로 실행합니다. 필요한 모델·서비스·저장소와 CLI를 불러와 검증하며 임시 데이터를 사용합니다.
+프로젝트 루트에서 python -m unittest discover -s tests -v 로 실행합니다. 필요한 모델·서비스·저장소와 CLI를 불러와 검증하며 임시 데이터를 사용합니다.
 
 ## 정확히 구분할 점
 

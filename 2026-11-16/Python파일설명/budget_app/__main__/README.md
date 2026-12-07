@@ -14,7 +14,7 @@ from .cli import main으로 CLI의 main 함수를 가져오고, raise SystemExit
 
 ## 다른 파일과 어떻게 연결되나요?
 
-PowerShell의 & $ledgerPython -m budget_app list → 이 파일 → cli.main() → 명령 해석과 실행 순서입니다.
+PowerShell의 python -m budget_app list → 이 파일 → cli.main() → 명령 해석과 실행 순서입니다.
 
 ## 정확히 구분할 점
 

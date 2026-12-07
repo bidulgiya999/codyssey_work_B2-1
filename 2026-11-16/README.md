@@ -17,13 +17,13 @@ python -m budget_app add
 
 이제 이 컴퓨터의 calculator 프로젝트에서는 `python` 명령을 사용합니다. 추가 명령 뒤에는 프로그램 질문에 답하며, 저장 완료 메시지가 나오면 data 폴더에 자동 저장됩니다. [현재 명령어 모음집](./명령어_모음집.md)과 [# 주석 전체 코드](./한줄설명/README.md)를 참고하세요.
 
-아래의 **과거 실제 터미널 기록**에는 당시 사용한 `& $ledgerPython` 형식이 남아 있습니다. 실행 결과 기록을 보존한 것이며, 현재 따라 할 명령은 위 예시와 명령어 모음집을 기준으로 합니다.
+아래 예시의 명령은 현재 사용하는 python 형식으로 통일했습니다. 출력은 기존 실습 결과이며, 당시 입력·출력 원문은 별도 vscode-terminal-log.txt에 보존되어 있습니다.
 
 ## VS Code 명령어와 JSONL·CSV 학습 자료
 
 - [명령어 모음집](./명령어_모음집.md): VS Code 폴더 열기부터 PowerShell 실행 준비, 각 명령의 기능·사용 상황·옵션과 실제 입력 방법
 - [처음 따라 하기: 거래 추가 → 조회 → 수정 → 삭제](./명령어_모음집.md#crud-quickstart): 질문별 입력 예시, 실제 거래 ID 지정, 수정·삭제 결과 확인
-- [python 실행 방법과 예전 & 방식 설명](./명령어_모음집.md#2-왜-python-대신-앞에-기호와-변수를-붙이나요): Python 경로 변수, 호출 연산자, 모듈 실행의 의미
+- [python 명령과 -m의 의미](./명령어_모음집.md#2-왜-python-대신-앞에-기호와-변수를-붙이나요): Python 경로 변수, 호출 연산자, 모듈 실행의 의미
 - [JSONL과 CSV란](./JSONL과%20CSV란/README.md): 내부 세 저장 파일과 교환 CSV의 구조·차이·장단점·선택 이유
 - [구조 학습용 예시 파일](./JSONL과%20CSV란/예시): 거래·카테고리·예산 JSONL 및 거래 CSV
 
@@ -76,7 +76,7 @@ python -m budget_app add
 
 ## 실제 VS Code 실행 결과 자료
 
-사용자가 제공한 VS Code PowerShell 터미널 기록을 기준으로 각 작업에 **실제 출력과 결과 해설**을 추가했습니다. 전체 입력·출력은 [VS Code 터미널 원문](./vscode-terminal-log.txt)에서 확인할 수 있습니다. 아래 `powershell` 블록은 실행할 명령이고, `text` 블록은 입력하면 안 되는 출력·질문 기록입니다. 실제 id, 백업 이름과 실행 시간은 이번 실행의 값이며 재실행 시 달라질 수 있습니다.
+사용자가 제공한 VS Code PowerShell 터미널 기록을 기준으로 각 작업에 **실제 출력과 결과 해설**을 추가했습니다. 전체 입력·출력은 [VS Code 터미널 원문](./vscode-terminal-log.txt)에서 확인할 수 있습니다. 아래 powershell 블록과 text 블록의 명령 표기는 현재 python 형식으로 통일했습니다. text 블록의 출력·질문은 기존 실습 기록이며 입력할 명령이 아닙니다. 실제 id, 백업 이름과 실행 시간은 이번 실행의 값이며 재실행 시 달라질 수 있습니다.
 
 ## 1. VS Code 실행 준비
 
@@ -84,12 +84,11 @@ python -m budget_app add
 
 ```powershell
 cd "C:\Users\1234v\Desktop\calculator"
-$ledgerPython = 'C:\Users\1234v\AppData\Roaming\uv\python\cpython-3.15-windows-x86_64-none\python.exe'
-& $ledgerPython -m budget_app --help
+python -m budget_app --help
 ```
 
-- `$ledgerPython`은 이 컴퓨터에 설치된 Python의 실행 경로입니다. 새 터미널을 열면 다시 설정합니다.
-- 다른 컴퓨터는 설치된 Python 경로로 바꾸거나 `python -m budget_app ...`로 실행합니다.
+- 이 컴퓨터에서는 calculator 프로젝트의 새 VS Code 터미널에서 python 명령으로 설치된 Python을 실행합니다.
+- 다른 컴퓨터에서도 Python을 설치하고 PATH를 설정한 후 python 명령으로 실행합니다.
 - `PS C:\...>`는 터미널이 자동 표시하는 현재 위치입니다. 직접 입력하지 않습니다.
 - 폴더로 이동할 때는 경로만 입력하지 않고 `cd "경로"`를 사용합니다.
 - 명령 끝에 `\`를 붙이지 않습니다. 명령을 한 줄씩 실행합니다.
@@ -103,7 +102,7 @@ $ledgerPython = 'C:\Users\1234v\AppData\Roaming\uv\python\cpython-3.15-windows-x
 ### 실제 VS Code 실행 출력
 
 ```text
-명령: & $ledgerPython -m budget_app --help
+명령: python -m budget_app --help
 usage: python.exe -m budget_app [-h] [--data-dir DATA_DIR]
                                 [--verbose]
                                 {add,list,search,summary,update,delete,budget,category,import,export,backup} ...
@@ -139,7 +138,7 @@ options:
 대화형 입력으로 2026년 11월 월급을 등록했습니다. `add` 명령은 한 번만 실행하고, 이후에는 각 질문에 해당하는 값만 입력합니다.
 
 ```powershell
-& $ledgerPython -m budget_app add
+python -m budget_app add
 ```
 
 | 질문 | 입력한 값 |
@@ -165,7 +164,7 @@ PowerShell의 명령 입력 줄에 `2026-11-16`만 입력하면 뺄셈으로 계
 ### 실제 VS Code 실행 출력
 
 ```text
-명령: & $ledgerPython -m budget_app add
+명령: python -m budget_app add
 등록된 카테고리: food, transport, rent, salary, etc
 날짜(YYYY-MM-DD): 2026-11-16
 타입(income/expense): income
@@ -183,7 +182,7 @@ PowerShell의 명령 입력 줄에 `2026-11-16`만 입력하면 뺄셈으로 계
 ### 명령
 
 ```powershell
-& $ledgerPython -m budget_app list --limit 5
+python -m budget_app list --limit 5
 ```
 
 ### 기능과 확인 결과
@@ -196,7 +195,7 @@ PowerShell의 명령 입력 줄에 `2026-11-16`만 입력하면 뺄셈으로 계
 ### 실제 VS Code 실행 출력
 
 ```text
-명령: & $ledgerPython -m budget_app list --limit 5
+명령: python -m budget_app list --limit 5
 ID | 날짜 | 타입 | 카테고리 | 금액 | 메모 | 태그
 TX-abb2b71e8a52460bb617fecc6f345a2e | 2026-11-16 | income  | salary       |  3,000,000 | 이번달 월급 | 기타
 [조회] 1건
@@ -209,7 +208,7 @@ TX-abb2b71e8a52460bb617fecc6f345a2e | 2026-11-16 | income  | salary       |  3,0
 ### 기간·카테고리·타입 검색
 
 ```powershell
-& $ledgerPython -m budget_app search --from 2026-11-01 --to 2026-11-30 --category salary --type income
+python -m budget_app search --from 2026-11-01 --to 2026-11-30 --category salary --type income
 ```
 
 2026년 11월에 속하며 카테고리가 salary, 타입이 income인 거래를 검색합니다. 시작일과 종료일을 모두 포함합니다.
@@ -217,7 +216,7 @@ TX-abb2b71e8a52460bb617fecc6f345a2e | 2026-11-16 | income  | salary       |  3,0
 ### 메모·태그 검색
 
 ```powershell
-& $ledgerPython -m budget_app search --q 월급 --tag 기타
+python -m budget_app search --q 월급 --tag 기타
 ```
 
 메모에 월급이 포함되고 태그가 기타인 거래를 검색합니다.
@@ -230,12 +229,12 @@ TX-abb2b71e8a52460bb617fecc6f345a2e | 2026-11-16 | income  | salary       |  3,0
 ### 실제 VS Code 실행 출력
 
 ```text
-명령: & $ledgerPython -m budget_app search --from 2026-11-01 --to 2026-11-30 --category salary --type income
+명령: python -m budget_app search --from 2026-11-01 --to 2026-11-30 --category salary --type income
 ID | 날짜 | 타입 | 카테고리 | 금액 | 메모 | 태그
 TX-abb2b71e8a52460bb617fecc6f345a2e | 2026-11-16 | income  | salary       |  3,000,000 | 이번달 월급 | 기타
 [조회] 1건
 
-명령: & $ledgerPython -m budget_app search --q 월급 --tag 기타
+명령: python -m budget_app search --q 월급 --tag 기타
 ID | 날짜 | 타입 | 카테고리 | 금액 | 메모 | 태그
 TX-abb2b71e8a52460bb617fecc6f345a2e | 2026-11-16 | income  | salary       |  3,000,000 | 이번달 월급 | 기타
 [조회] 1건
@@ -246,7 +245,7 @@ TX-abb2b71e8a52460bb617fecc6f345a2e | 2026-11-16 | income  | salary       |  3,0
 ## 5. 지출 거래 추가
 
 ```powershell
-& $ledgerPython -m budget_app add
+python -m budget_app add
 ```
 
 | 질문 | 입력한 값 |
@@ -266,7 +265,7 @@ TX-abb2b71e8a52460bb617fecc6f345a2e | 2026-11-16 | income  | salary       |  3,0
 ### 실제 VS Code 실행 출력
 
 ```text
-명령: & $ledgerPython -m budget_app add
+명령: python -m budget_app add
 등록된 카테고리: food, transport, rent, salary, etc
 날짜(YYYY-MM-DD): 2026-11-16
 타입(income/expense): expense
@@ -284,8 +283,8 @@ TX-abb2b71e8a52460bb617fecc6f345a2e | 2026-11-16 | income  | salary       |  3,0
 ### 명령
 
 ```powershell
-& $ledgerPython -m budget_app budget set --month 2026-11 --amount 10000
-& $ledgerPython -m budget_app summary --month 2026-11 --top 3
+python -m budget_app budget set --month 2026-11 --amount 10000
+python -m budget_app summary --month 2026-11 --top 3
 ```
 
 ### 기능과 확인 결과
@@ -309,10 +308,10 @@ TX-abb2b71e8a52460bb617fecc6f345a2e | 2026-11-16 | income  | salary       |  3,0
 ### 실제 VS Code 실행 출력
 
 ```text
-명령: & $ledgerPython -m budget_app budget set --month 2026-11 --amount 10000
+명령: python -m budget_app budget set --month 2026-11 --amount 10000
 [저장 완료] 2026-11 예산 10,000원
 
-명령: & $ledgerPython -m budget_app summary --month 2026-11 --top 3
+명령: python -m budget_app summary --month 2026-11 --top 3
 총 수입: 3,000,000원
 총 지출: 15,000원
 잔액: 2,985,000원
@@ -329,7 +328,7 @@ TX-abb2b71e8a52460bb617fecc6f345a2e | 2026-11-16 | income  | salary       |  3,0
 ### 거래 id 확인과 변수 설정
 
 ```powershell
-& $ledgerPython -m budget_app list --limit 5
+python -m budget_app list --limit 5
 $expenseId = 'TX-699cbe9e3570482c8f9c48ab35060b9c'
 ```
 
@@ -338,8 +337,8 @@ $expenseId = 'TX-699cbe9e3570482c8f9c48ab35060b9c'
 ### 수정 및 확인
 
 ```powershell
-& $ledgerPython -m budget_app update --id $expenseId --amount 12000 --memo 저녁
-& $ledgerPython -m budget_app list --limit 5
+python -m budget_app update --id $expenseId --amount 12000 --memo 저녁
+python -m budget_app list --limit 5
 ```
 
 **확인 결과:** 지출 금액이 15,000원에서 12,000원으로, 메모가 점심에서 저녁으로 변경되었습니다. 날짜, 타입, 카테고리와 태그는 유지되었습니다.
@@ -357,10 +356,10 @@ $expenseId = 'TX-699cbe9e3570482c8f9c48ab35060b9c'
 명령: $expenseId = 'TX-699cbe9e3570482c8f9c48ab35060b9c'
 
 
-명령: & $ledgerPython -m budget_app update --id $expenseId --amount 12000 --memo 저녁
+명령: python -m budget_app update --id $expenseId --amount 12000 --memo 저녁
 [수정 완료] id=TX-699cbe9e3570482c8f9c48ab35060b9c
 
-명령: & $ledgerPython -m budget_app list --limit 5
+명령: python -m budget_app list --limit 5
 ID | 날짜 | 타입 | 카테고리 | 금액 | 메모 | 태그
 TX-abb2b71e8a52460bb617fecc6f345a2e | 2026-11-16 | income  | salary       |  3,000,000 | 이번달 월급 | 기타
 TX-699cbe9e3570482c8f9c48ab35060b9c | 2026-11-16 | expense | food         |     12,000 | 저녁 | meal,work
@@ -374,9 +373,9 @@ TX-699cbe9e3570482c8f9c48ab35060b9c | 2026-11-16 | expense | food         |     
 ### 명령
 
 ```powershell
-& $ledgerPython -m budget_app update --id $expenseId --amount 0
+python -m budget_app update --id $expenseId --amount 0
 $LASTEXITCODE
-& $ledgerPython -m budget_app list --limit 5
+python -m budget_app list --limit 5
 ```
 
 ### 확인 결과
@@ -393,14 +392,14 @@ $LASTEXITCODE
 ### 실제 VS Code 실행 출력
 
 ```text
-명령: & $ledgerPython -m budget_app update --id $expenseId --amount 0
+명령: python -m budget_app update --id $expenseId --amount 0
 [오류] 금액/개수는 양수 정수여야 합니다.
 [힌트] 1~9223372036854775807 범위의 정수를 입력하세요.
 
 명령: $LASTEXITCODE
 1
 
-명령: & $ledgerPython -m budget_app list --limit 5
+명령: python -m budget_app list --limit 5
 ID | 날짜 | 타입 | 카테고리 | 금액 | 메모 | 태그
 TX-abb2b71e8a52460bb617fecc6f345a2e | 2026-11-16 | income  | salary       |  3,000,000 | 이번달 월급 | 기타
 TX-699cbe9e3570482c8f9c48ab35060b9c | 2026-11-16 | expense | food         |     12,000 | 저녁 | meal,work
@@ -414,7 +413,7 @@ TX-699cbe9e3570482c8f9c48ab35060b9c | 2026-11-16 | expense | food         |     
 ### 추가
 
 ```powershell
-& $ledgerPython -m budget_app category add
+python -m budget_app category add
 ```
 
 `카테고리명:` 질문에 `hobby`를 입력하고 Enter를 누릅니다.
@@ -422,7 +421,7 @@ TX-699cbe9e3570482c8f9c48ab35060b9c | 2026-11-16 | expense | food         |     
 ### 조회
 
 ```powershell
-& $ledgerPython -m budget_app category list
+python -m budget_app category list
 ```
 
 목록에 hobby가 추가된 것을 확인합니다.
@@ -430,7 +429,7 @@ TX-699cbe9e3570482c8f9c48ab35060b9c | 2026-11-16 | expense | food         |     
 ### 사용하지 않는 카테고리 삭제
 
 ```powershell
-& $ledgerPython -m budget_app category remove
+python -m budget_app category remove
 ```
 
 `삭제할 카테고리명:` 질문에 `hobby`를 입력합니다. 삭제 후 `category list`로 목록에서 제외되었는지 확인합니다. 현재 저장된 카테고리 목록에는 hobby가 남아 있지 않습니다.
@@ -441,11 +440,11 @@ TX-699cbe9e3570482c8f9c48ab35060b9c | 2026-11-16 | expense | food         |     
 ### 실제 VS Code 실행 출력
 
 ```text
-명령: & $ledgerPython -m budget_app category add
+명령: python -m budget_app category add
 카테고리명: hobby
 [저장 완료] category=hobby
 
-명령: & $ledgerPython -m budget_app category list
+명령: python -m budget_app category list
 - etc
 - food
 - hobby
@@ -453,11 +452,11 @@ TX-699cbe9e3570482c8f9c48ab35060b9c | 2026-11-16 | expense | food         |     
 - salary
 - transport
 
-명령: & $ledgerPython -m budget_app category remove
+명령: python -m budget_app category remove
 삭제할 카테고리명: hobby
 [삭제 완료] category=hobby
 
-명령: & $ledgerPython -m budget_app category list
+명령: python -m budget_app category list
 - etc
 - food
 - rent
@@ -472,7 +471,7 @@ TX-699cbe9e3570482c8f9c48ab35060b9c | 2026-11-16 | expense | food         |     
 ### 명령과 입력
 
 ```powershell
-& $ledgerPython -m budget_app category remove
+python -m budget_app category remove
 ```
 
 삭제할 이름에 `food`를 입력했습니다.
@@ -495,7 +494,7 @@ TX-699cbe9e3570482c8f9c48ab35060b9c | 2026-11-16 | expense | food         |     
 ### 실행 명령
 
 ```powershell
-& $ledgerPython -m budget_app export --out evaluation.csv --month 2026-11
+python -m budget_app export --out evaluation.csv --month 2026-11
 ```
 
 ### 기능과 확인 결과
@@ -514,7 +513,7 @@ CSV에는 `date,type,category,amount,memo,tags` 헤더와 조건에 맞는 거�
 ### 실제 VS Code 실행 출력
 
 ```text
-명령: & $ledgerPython -m budget_app export --out evaluation.csv --month 2026-11
+명령: python -m budget_app export --out evaluation.csv --month 2026-11
 [완료] evaluation.csv (2 records)
 ```
 
@@ -529,7 +528,7 @@ CSV 내보내기 후 예제 CSV 가져오기를 진행했습니다. 실행과 �
 ### 실행 명령
 
 ```powershell
-& $ledgerPython -m budget_app import --from examples/import.csv
+python -m budget_app import --from examples/import.csv
 ```
 
 ### 기능과 확인 결과
@@ -547,7 +546,7 @@ CSV 내보내기 후 예제 CSV 가져오기를 진행했습니다. 실행과 �
 예제의 거래 날짜는 2024년 1월이므로 아래 기간으로 검색했습니다.
 
 ```powershell
-& $ledgerPython -m budget_app search --from 2024-01-01 --to 2024-01-31
+python -m budget_app search --from 2024-01-01 --to 2024-01-31
 ```
 
 | 날짜 | 타입 | 카테고리 | 금액 | 메모 |
@@ -564,10 +563,10 @@ CSV 내보내기 후 예제 CSV 가져오기를 진행했습니다. 실행과 �
 ### 실제 VS Code 실행 출력
 
 ```text
-명령: & $ledgerPython -m budget_app import --from examples/import.csv
+명령: python -m budget_app import --from examples/import.csv
 [완료] imported=3, skipped=0
 
-명령: & $ledgerPython -m budget_app search --from 2024-01-01 --to 2024-01-31
+명령: python -m budget_app search --from 2024-01-01 --to 2024-01-31
 ID | 날짜 | 타입 | 카테고리 | 금액 | 메모 | 태그
 TX-1f599062ce0842c8afe6888ed9eca328 | 2024-01-15 | expense | food         |     15,000 | 점심 | meal,work
 TX-f3ca1e5f7fa34ff48d6328c00fbd54ed | 2024-01-10 | expense | transport    |     20,000 | 교통카드 | commute
@@ -588,10 +587,10 @@ TX-4a553dba74074b46b3806c18af7b0df1 | 2024-01-01 | income  | salary       |  3,0
 2026년 11월에 등록한 food 지출(수정 후 12,000원, 메모 저녁)을 삭제했습니다.
 
 ```powershell
-& $ledgerPython -m budget_app list --limit 10
+python -m budget_app list --limit 10
 $expenseId = 'TX-699cbe9e3570482c8f9c48ab35060b9c'
-& $ledgerPython -m budget_app delete --id $expenseId
-& $ledgerPython -m budget_app list --limit 10
+python -m budget_app delete --id $expenseId
+python -m budget_app list --limit 10
 ```
 
 위 id는 이번 실습의 실제 지출 id입니다. 새 데이터로 실습하는 경우 목록에서 삭제할 거래의 id를 확인해 바꿉니다.
@@ -603,7 +602,7 @@ $expenseId = 'TX-699cbe9e3570482c8f9c48ab35060b9c'
 ### 같은 id로 재삭제 및 종료 코드 확인
 
 ```powershell
-& $ledgerPython -m budget_app delete --id $expenseId
+python -m budget_app delete --id $expenseId
 $LASTEXITCODE
 ```
 
@@ -615,10 +614,10 @@ $LASTEXITCODE
 ### 실제 VS Code 실행 출력
 
 ```text
-명령: & $ledgerPython -m budget_app delete --id $expenseId
+명령: python -m budget_app delete --id $expenseId
 [삭제 완료] id=TX-699cbe9e3570482c8f9c48ab35060b9c
 
-명령: & $ledgerPython -m budget_app list --limit 10
+명령: python -m budget_app list --limit 10
 ID | 날짜 | 타입 | 카테고리 | 금액 | 메모 | 태그
 TX-abb2b71e8a52460bb617fecc6f345a2e | 2026-11-16 | income  | salary       |  3,000,000 | 이번달 월급 | 기타
 TX-1f599062ce0842c8afe6888ed9eca328 | 2024-01-15 | expense | food         |     15,000 | 점심 | meal,work
@@ -626,7 +625,7 @@ TX-f3ca1e5f7fa34ff48d6328c00fbd54ed | 2024-01-10 | expense | transport    |     
 TX-4a553dba74074b46b3806c18af7b0df1 | 2024-01-01 | income  | salary       |  3,000,000 | 월급 | salary
 [조회] 4건
 
-명령: & $ledgerPython -m budget_app delete --id $expenseId
+명령: python -m budget_app delete --id $expenseId
 [오류] 없는 데이터: TX-699cbe9e3570482c8f9c48ab35060b9c
 [힌트] list 또는 search로 거래 id를 확인하세요.
 ```
@@ -642,7 +641,7 @@ TX-4a553dba74074b46b3806c18af7b0df1 | 2024-01-01 | income  | salary       |  3,0
 ### 실행 명령
 
 ```powershell
-& $ledgerPython -m budget_app backup
+python -m budget_app backup
 Get-ChildItem .\data\backups
 explorer.exe ".\data\backups"
 ```
@@ -665,7 +664,7 @@ ZIP은 파일 탐색기에서 열어 내용만 확인했습니다. 이번 단계
 ### 실제 VS Code 실행 출력
 
 ```text
-명령: & $ledgerPython -m budget_app backup
+명령: python -m budget_app backup
 [백업 완료] C:\Users\1234v\Desktop\calculator\data\backups\backup-20261116-184529-828882-57c6b64b.zip
 
 명령: Get-ChildItem .\data\backups
@@ -690,7 +689,7 @@ Mode                 LastWriteTime         Length Name
 ### 실행 명령
 
 ```powershell
-& $ledgerPython -m unittest discover -s tests -v
+python -m unittest discover -s tests -v
 $LASTEXITCODE
 ```
 
@@ -851,7 +850,7 @@ storage.py의 atomic_text()에서 다음 순서로 처리합니다.
 
 과제 프로그램 구현, 단계별 기능 시연, 오류 처리 확인, 백업 생성, 전체 자동 테스트 및 이번 작업 기록 작성을 완료했습니다. 기존 루트 README에는 실행 방법, 세 저장 파일의 위치와 형식, 명령 예시와 CSV 스키마가 정리되어 있습니다.
 
-평가 때는 VS Code에서 프로젝트 루트를 열고 이 문서의 순서로 시연하면 됩니다. 이미 등록된 데이터를 기준으로 다시 실행하면 합계와 거래 id가 달라질 수 있습니다. 같은 CSV를 다시 가져오면 중복 거래가 생성되므로 유의합니다. 새 터미널에서는 `$ledgerPython` 변수를 다시 설정하고, 수정·삭제 대상은 그때의 목록에서 확인합니다.
+평가 때는 VS Code에서 프로젝트 루트를 열고 이 문서의 순서로 시연하면 됩니다. 이미 등록된 데이터를 기준으로 다시 실행하면 합계와 거래 id가 달라질 수 있습니다. 같은 CSV를 다시 가져오면 중복 거래가 생성되므로 유의합니다. 새 터미널에서는 python --version으로 실행 환경을 확인하고, 수정·삭제 대상은 그때의 목록에서 확인합니다.
 
 구조 설명은 다음 네 가지를 준비합니다.
 

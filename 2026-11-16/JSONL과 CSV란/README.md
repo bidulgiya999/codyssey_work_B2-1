@@ -133,8 +133,8 @@ CSV 값은 기본적으로 문자열로 읽히므로 amount를 int로 검증·�
 CSV 가져오기를 직접 연습하려면 기존 평가 데이터 대신 별도 폴더를 사용합니다. 아래 명령은 calculator 루트의 VS Code PowerShell 터미널에서 실행합니다.
 
 ```powershell
-& $ledgerPython -m budget_app --data-dir ./format-practice import --from "2026-11-16/JSONL과 CSV란/예시/transactions.csv"
-& $ledgerPython -m budget_app --data-dir ./format-practice list --limit 5
+python -m budget_app --data-dir ./format-practice import --from "2026-11-16/JSONL과 CSV란/예시/transactions.csv"
+python -m budget_app --data-dir ./format-practice list --limit 5
 ```
 
 첫 실행에 기본 카테고리를 생성하므로 예시 food/salary를 사용할 수 있습니다. 같은 명령을 반복하면 별도 폴더에도 중복 등록되므로 한 번만 가져옵니다. CSV의 각 행에 새 id를 만들기 때문에 JSONL 예시 id와는 달라집니다.
