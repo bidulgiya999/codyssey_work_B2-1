@@ -14,6 +14,22 @@ VS Code의 PowerShell 터미널에서 거래 추가부터 전체 자동 테스�
 
 자료는 VS Code의 PowerShell 터미널과 기존 calculator 루트 실행을 기준으로 합니다. 2026-11-16 실습 자료 폴더에 이어 추가한 안내이며, 이전 실습의 실제 실행 원문은 그대로 보존합니다.
 
+## Python 파일별 설명 폴더
+
+[Python 파일 설명 전체 목록](./Python파일설명/README.md)에서 실행 코드 7개와 테스트 파일 2개의 상세 README를 볼 수 있습니다. 각 Python 파일별로 폴더를 나누고 **왜 존재하는지, 무슨 기능을 하는지, 다른 파일과 어떻게 연결되는지**를 실제 소스 기준으로 설명했습니다.
+
+- [budget_app/__init__.py 설명](./Python파일설명/budget_app/__init__/README.md): 패키지의 기본 정보를 두는 파일
+- [budget_app/__main__.py 설명](./Python파일설명/budget_app/__main__/README.md): 모듈 실행을 가계부 시작 함수에 연결하는 파일
+- [budget_app/models.py 설명](./Python파일설명/budget_app/models/README.md): 거래 데이터의 형태와 공통 검증 규칙을 정의하는 파일
+- [budget_app/storage.py 설명](./Python파일설명/budget_app/storage/README.md): JSONL 파일 읽기·쓰기와 저장 보호를 담당하는 파일
+- [budget_app/service.py 설명](./Python파일설명/budget_app/service/README.md): 가계부 업무 규칙과 기능을 구현하는 파일
+- [budget_app/cli.py 설명](./Python파일설명/budget_app/cli/README.md): 사용자 명령·질문·출력을 연결하는 파일
+- [budget_app/decorators.py 설명](./Python파일설명/budget_app/decorators/README.md): 명령 공통 오류 처리와 실행 시간 기록을 담당하는 파일
+- [tests/__init__.py 설명](./Python파일설명/tests/__init__/README.md): 테스트 폴더를 일반 Python 패키지로 구성하는 파일
+- [tests/test_budget_app.py 설명](./Python파일설명/tests/test_budget_app/README.md): 가계부의 정상 동작과 실패 시 데이터 보존을 검증하는 파일
+
+입력·출력은 cli.py, 업무 규칙은 service.py, JSONL 파일 처리는 storage.py, 공통 데이터 검증은 models.py가 담당합니다. __main__.py는 실행 진입점이고 decorators.py는 명령의 공통 오류 처리와 시간 기록을 맡습니다.
+
 ## Python 주석 코드와 한 줄 설명 바로 보기
 
 - [주석이 달린 Python 파일 9개](./주석코드/README.md): 이 날짜 폴더 안에서 실제 코드를 열 수 있습니다.
